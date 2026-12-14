@@ -3,13 +3,12 @@
  * Plugin Name:       Themx Maximum Upload File Size
  * Plugin URI:        https://wordpress.org/plugins/themx-maximum-upload-file-size/
  * Description:       Increase maximum upload file size easily.
- * Version:           1.0.1
+ * Version:           1.1.0
  * Author:            Themexplosion
  * Author URI:        https://profiles.wordpress.org/themexplosion/
  * License:           GPL v2 or later
- * Text Domain:       tmufs
- * Requires at least: 4.0
- * Tested up to: 6.7.1
+ * Text Domain:       themx-maximum-upload-file-size
+ * Requires at least: 4.6
  * Requires PHP: 5.6
  * Domain Path: /languages/
  */
@@ -24,8 +23,6 @@ final class Tmufs {
 		$this->define_constants();
 		$this->include_files();
 		$this->time_limit();
-
-		add_action( 'plugin_loaded', [ $this, 'load_plugin_textdomain' ] );
 	}
 
 	/**
@@ -57,16 +54,11 @@ final class Tmufs {
 	 */
 	public function time_limit() {
 		$tmufs_get_max_execution_time = get_option( 'tmufs_maximum_execution_time' ) != '' ? get_option( 'tmufs_maximum_execution_time' ) : ini_get( 'max_execution_time' );
-		set_time_limit( $tmufs_get_max_execution_time );
-	}
 
-	/**
-	 * Load plugin textdomain for translation
-	 *
-	 * @return void
-	 */
-	public function load_plugin_textdomain() {
-		load_plugin_textdomain( 'tmufs', false, TMUFS_PLUGIN_PATH . '/languages/' );
+		// Some hosting companies switch this function off.
+		if ( function_exists( 'set_time_limit' ) ) {
+			set_time_limit( (int) $tmufs_get_max_execution_time );
+		}
 	}
 
 	/**

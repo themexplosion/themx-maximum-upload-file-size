@@ -1,79 +1,113 @@
 === Themx Maximum Upload File Size | Increase Maximum Upload File Size ===
 Contributors: themexplosion, arafatjamil01
-Tags: max upload file size, increase upload limit, increase file size limit, upload limit, post max size, upload file size, upload_max_filesize, Increase Maximum Execution Time
-Requires at least: 4.0
+Tags: max upload file size, increase upload limit, increase file size limit, upload limit, post max size
+Requires at least: 4.6
 Requires PHP: 5.6
-Tested up to: 6.7.1
-Stable tag: 1.0.4
+Tested up to: 7.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Increase maximum upload file size limit to larger value. Increase upload limit, upload big files. Increase maximum execution time. Increase the time limit for uploading big files.
+See how big a file you can upload, raise the WordPress upload limit, and find out when your hosting is what holds you back.
 
-== Description==
+== Description ==
 
-### **Simple & Lightweight WordPress plugin to increase maximum upload file size limit.**
-Plugin showcases upload file size set by both hosting provider / Server & WordPress. Also plugin showcases maximum execution time for the website.
+Is WordPress telling you that your file "exceeds the maximum upload size for this site"? This plugin shows you why, in plain words, and helps you fix it.
 
-Easy to find settings in WordPress dashboard > Media.
+Open **Media > Increase Maximum Upload Limit** and you will see:
 
-You can easily increase maximum upload file size. And also you can increase WordPress maximum execution time. Upload big files, large attachments, for longer time. You can easily avoid upload file size limit and maximum execution time issues.
+* **The biggest file you can upload right now.** One clear number at the top of the page.
+* **WordPress limit.** The biggest file WordPress accepts. You can change this one.
+* **Hosting limit.** The biggest file your hosting company's server accepts. Only your hosting company can change this one.
+* **Time limit.** How long your website may work on one job, such as handling a big file, before the server stops it.
 
-### **Where to find the settings to Increase Upload Limit**
-Simply install the plugin, activate it, got to WordPress Dashboard > Media > Increase Maximum Upload Limit. Select the upload file size, and click on 'Save Changes'. The upload file size will be increased to the selected value. If you set the upload limit lower than recommended value you will see warnings.
+Not sure what something means? Click the **(i)** button next to it for a short explanation.
 
-### **Increase Maximum Execution Time.**
-Some times WordPress user can't upload new file with media due to extended execution time. Get rid of this issue with the help of this plugin. In the input field, input your desired execution time in seconds, then click on 'Save Changes' button. The execution time will be change to the given value. If you set the execution time lower than recommended value you will see warnings.
+= How to increase the upload limit =
+
+1. Go to **Media > Increase Maximum Upload Limit**.
+2. Under "Biggest file you want to upload", choose a size from 16 MB to 2 GB.
+3. Click **Save Changes**.
+
+= What this plugin cannot do =
+
+Your hosting company sets its own limit on the server, and a WordPress plugin cannot go above it. If that limit is the smaller one, the plugin tells you and gives you a ready-made message to copy and send to your hosting company.
+
+= Uploads that stop before they finish =
+
+Big files need more time. Under "Time allowed for each job", enter the number of seconds you want, for example 300 for 5 minutes. Some hosting companies do not let plugins change this.
 
 == Installation ==
 
-The usual, automatic way;
+1. In your WordPress dashboard, go to **Plugins > Add New**.
+2. Search for "themx maximum upload file size".
+3. Click **Install Now**, then **Activate**.
+4. Go to **Media > Increase Maximum Upload Limit**.
 
-1. Open WordPress admin dashboard, go to Plugins, click Add New
-2. Enter "themx maximum upload file size" in search and hit Enter
-3. Plugin will show up as the first on the list, click "Install Now"
-4. Activate & open plugin's settings page located in WordPress admin dashboard, Media
-
-Or if needed, install manually;
-
-1. Download the plugin.
-2. Unzip it and upload to _/wp-content/plugins/_
-3. Open WordPress admin - Plugins and click "Activate" next to the plugin
-4. Activate & open plugin's settings from Media > Increase Maximum Upload Limit
-
-== Screenshots ==
-1. Admin Panel for Themx Maximum Upload File Size.
-
-== Changelog ==
-
-1.0.4
--------------
-* Tested with WordPress 6.7.1
-
-1.0.3
--------------
-* Tested with WordPress 6.3.
-
-1.0.2
--------------
-* Tested with WordPress 6.2.
-
-1.0.1
--------------
-* Tested with WordPress 6.1.
-
-1.0.0
--------------
-* Not Changelog yet. still working on update.
+To install it by hand, download the plugin, unzip it, upload the folder to `/wp-content/plugins/`, and activate it on the **Plugins** page.
 
 == Frequently Asked Questions ==
 
-= Does this plugin work with all servers and hosting providers? =
+= I raised the limit but big files still fail. Why? =
 
-Yes, it works with all servers. But, please know that server adjusted limits can't be changed from a WordPress plugin. If the server set limit is 16MB you can't increase it to 128MB via WordPress. You have to email your hosting provider and ask them to increase the limit. Install the plugin and it'll tell you what the limits are.
+Your hosting limit is probably lower than the size you chose. Both limits apply, so the smaller one wins. For example, if your hosting allows 16 MB, choosing 128 MB in WordPress will not help until your hosting company raises its limit. The plugin shows you both numbers.
 
-= Increased upload file size but still not working? =
-If minimum upload limit set by hosting provider then its will not work. Ask your hosting provider to increase upload size.
+= What should I ask my hosting company? =
 
-= Increased maximum execution time but not working? =
-If minimum execution time set by hosting provider then its will not work. Ask your hosting provider to increase execution timee limit.
+Ask them to raise the PHP limits `upload_max_filesize` and `post_max_size` to the size you need. When your hosting limit is the lower one, the plugin writes this message for you.
+
+= Does this plugin work with every hosting company? =
+
+It runs on any hosting that runs WordPress, and it always shows you your limits. It cannot raise the limit set by the hosting company.
+
+= Which size should I choose? =
+
+A little more than your biggest file. For a 100 MB video, choose 128 MB.
+
+= What is the time limit? =
+
+It is how long your website may work on one job before the server stops it. The technical name is `max_execution_time`. Most websites are fine with 300 seconds. 0 means no limit.
+
+= I changed the time limit but it did not change. Why? =
+
+Some hosting companies do not let plugins change it. Ask them to raise `max_execution_time`.
+
+== Screenshots ==
+
+1. Your real upload limit at the top, with a short explanation behind every (i) button.
+2. When your hosting limit is too low, the plugin tells you and writes the message for your hosting company.
+
+== Changelog ==
+
+= 1.1.0 =
+* New: (i) buttons that explain every number and setting in plain words.
+* New: the biggest file you can upload right now, shown at the top of the page.
+* New: a warning when your hosting limit is the lower one, with a message to send to your hosting company.
+* Improved: simpler wording on the whole settings page.
+* Fixed: the hosting limit now also takes post_max_size into account.
+* Fixed: "no time limit" was shown as a problem.
+* Fixed: a missing script file was requested on every admin page.
+* Fixed: an error on servers where set_time_limit is switched off.
+* Fixed: added a permission check when the settings are saved.
+* Fixed: translations from WordPress.org can now load.
+* Tested with WordPress 7.2.
+
+= 1.0.4 =
+* Tested with WordPress 6.7.1.
+
+= 1.0.3 =
+* Tested with WordPress 6.3.
+
+= 1.0.2 =
+* Tested with WordPress 6.2.
+
+= 1.0.1 =
+* Tested with WordPress 6.1.
+
+= 1.0.0 =
+* First release.
+
+== Upgrade Notice ==
+
+= 1.1.0 =
+Clearer settings page with (i) help buttons, and a warning when your hosting is what limits your uploads.

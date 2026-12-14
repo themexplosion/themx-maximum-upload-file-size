@@ -4,6 +4,12 @@
  *
  * @package tmufs
  */
+
+defined( 'ABSPATH' ) || exit();
+
+/**
+ * Settings page and upload limit filter.
+ */
 class TMUFS_Admin {
 
 	/**
@@ -24,14 +30,21 @@ class TMUFS_Admin {
 				$retrieved_nonce = isset( $_POST['upload_max_file_size_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['upload_max_file_size_nonce'] ) ) : '';
 
 				if ( ! wp_verify_nonce( $retrieved_nonce, 'upload_max_file_size_action' ) ) {
-					die( 'Are you cheating?' );
+					wp_die( esc_html__( 'This page was open for too long. Please go back, reload it and save again.', 'themx-maximum-upload-file-size' ) );
+				}
+
+				if ( ! current_user_can( 'manage_options' ) ) {
+					wp_die( esc_html__( 'You are not allowed to change these settings.', 'themx-maximum-upload-file-size' ) );
 				}
 
 				$max_size           = (int) $_POST['tmufs_max_file_size_field'] * 1024 * 1024;
-				$max_execution_time = isset( $_POST['tmufs_maximum_execution_time'] ) ? sanitize_text_field( wp_unslash( (int) $_POST['tmufs_maximum_execution_time'] ) ) : '';
+				$max_execution_time = isset( $_POST['tmufs_maximum_execution_time'] ) ? sanitize_text_field( wp_unslash( $_POST['tmufs_maximum_execution_time'] ) ) : '';
+				// Left empty, the server's own time limit stays in charge.
+				$max_execution_time = '' === $max_execution_time ? '' : absint( $max_execution_time );
 				update_option( 'tmufs_maximum_execution_time', $max_execution_time );
 				update_option( 'max_file_size', $max_size );
 				wp_safe_redirect( admin_url( 'upload.php?page=themx_maximum_upload_file_size&max-size-updated=true' ) );
+				exit;
 			}
 		}
 
@@ -39,25 +52,17 @@ class TMUFS_Admin {
 	}
 
 	/**
-	 * Load Plugin Style and Scripts.
+	 * Load the style and script, on the plugin's own page only.
 	 *
 	 * @return void
 	 */
 	public static function tmufs_style_and_script() {
-		wp_enqueue_style( 'tmufs-admin-style', TMUFS_PLUGIN_URL . 'assets/css/tmufs.min.css', null, TMUFS_PLUGIN_VERSION );
+		if ( ! self::is_plugin_page() ) {
+			return;
+		}
 
-		wp_enqueue_script( 'tmufs-admin', TMUFS_PLUGIN_URL . 'assets/js/admin.js', [ 'jquery' ], TMUFS_PLUGIN_VERSION, true );
-
-		// Ajax admin localization.
-		$admin_notice_nonce = wp_create_nonce( 'tmufs_notice_status' );
-		wp_localize_script(
-			'tmufs-admin',
-			'tmufs_admin_notice_ajax_object',
-			[
-				'tmufs_admin_notice_ajax_url' => admin_url( 'admin-ajax.php' ),
-				'nonce'                       => $admin_notice_nonce,
-			]
-		);
+		wp_enqueue_style( 'tmufs-admin-style', TMUFS_PLUGIN_URL . 'assets/css/tmufs.css', [], TMUFS_PLUGIN_VERSION );
+		wp_enqueue_script( 'tmufs-admin', TMUFS_PLUGIN_URL . 'assets/js/admin.js', [], TMUFS_PLUGIN_VERSION, true );
 	}
 
 	/**
